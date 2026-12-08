@@ -91,3 +91,14 @@ def test_growing_overrides_stable_when_recommended():
 def test_stable_large_nodule_with_recommendation_is_held():
     e = ex(finding={"stable_or_known": True, "size_mm": 18})
     assert rules.route(e, REPORT)["route"] == "hold"
+
+
+def test_stable_small_nodule_without_recommendation_closes():
+    e = ex(finding={"stable_or_known": True, "size_mm": 5}, rec={"present": False, "quote": "", "action": "none"})
+    assert rules.route(e, REPORT)["route"] == "close"
+
+
+def test_stable_large_nodule_without_recommendation_is_held():
+    e = ex(finding={"stable_or_known": True, "size_mm": 15}, rec={"present": False, "quote": "", "action": "none"})
+    d = rules.route(e, REPORT)
+    assert d["route"] == "hold" and any("called stable" in r for r in d["reasons"])

@@ -31,13 +31,21 @@ def quote_ok(quote: str, report: str) -> bool:
     return bool(q) and q in norm(report)
 
 
+def large(f: dict) -> bool:
+    return f["kind"] == "mass" or (f["size_mm"] is not None and f["size_mm"] > SIZE_LIMIT_MM)
+
+
 def open_findings(ex: dict) -> list:
+    """Findings that need follow-up. A finding the report calls stable or known
+    closes, unless it is growing, or it is a mass or above the size line: a chest
+    radiograph rarely says how long a large finding has been stable, so a nurse
+    confirms it is already being followed instead of the agent closing it."""
     return [
         f
         for f in ex.get("findings", [])
         if f["kind"] in TRACKED
         and not f["benign"]
-        and (not f["stable_or_known"] or f["growing"])
+        and (not f["stable_or_known"] or f["growing"] or large(f))
     ]
 
 
@@ -59,6 +67,8 @@ def route(ex: dict, report: str) -> dict:
             reasons.append("a finding quote is not in the report")
         if f["kind"] == "mass":
             reasons.append("mass")
+        if f["stable_or_known"] and not f["growing"] and large(f):
+            reasons.append("large finding called stable; confirm it is being followed")
         if f["size_mm"] is not None and f["size_mm"] > SIZE_LIMIT_MM:
             reasons.append(f"{f['size_mm']:g} mm, above the {SIZE_LIMIT_MM} mm line")
         if f["malignancy_concern"]:
