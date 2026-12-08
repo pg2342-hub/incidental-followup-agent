@@ -1,5 +1,5 @@
 {
- "api_cost_usd": 8.92,
+ "api_cost_usd": 9.34,
  "corpus": {
   "closed_by_code": 1825,
   "gap_no_recommendation": 134,
@@ -55,14 +55,14 @@
   }
  },
  "final": {
-  "agree": 243,
+  "agree": 244,
   "cases": 84,
   "confusion": {
    "close->close": 165,
    "close->hold": 6,
    "hold->hold": 48,
-   "routine->hold": 3,
-   "routine->routine": 30
+   "routine->hold": 2,
+   "routine->routine": 31
   },
   "disagreements": [
    {
@@ -89,7 +89,7 @@
     "got": [
      "hold",
      "hold",
-     "hold"
+     "routine"
     ],
     "label": "routine",
     "note": "5 mm nodule; CT recommended",
