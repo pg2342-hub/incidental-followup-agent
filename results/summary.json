@@ -1,26 +1,16 @@
 {
- "api_cost_usd": 0.15,
+ "api_cost_usd": 0.3,
  "corpus": {},
  "sample": {
-  "agree": 80,
+  "agree": 83,
   "cases": 84,
   "confusion": {
-   "close->close": 56,
-   "close->hold": 1,
-   "hold->hold": 15,
-   "hold->routine": 1,
-   "routine->hold": 2,
-   "routine->routine": 9
+   "close->close": 57,
+   "hold->hold": 16,
+   "routine->hold": 1,
+   "routine->routine": 10
   },
   "disagreements": [
-   {
-    "got": [
-     "routine"
-    ],
-    "label": "hold",
-    "note": "upper mediastinal density increased from prior; follow-up radiograph or CT",
-    "uid": "2259"
-   },
    {
     "got": [
      "hold"
@@ -28,25 +18,9 @@
     "label": "routine",
     "note": "5 mm nodule; CT recommended",
     "uid": "1752"
-   },
-   {
-    "got": [
-     "hold"
-    ],
-    "label": "close",
-    "note": "improving opacity; no follow-up recommended",
-    "uid": "2864"
-   },
-   {
-    "got": [
-     "hold"
-    ],
-    "label": "routine",
-    "note": "follow-up chest x-ray in 4 to 6 weeks after pneumonia",
-    "uid": "3878"
    }
   ],
-  "hold_caught": 15,
+  "hold_caught": 16,
   "hold_runs": 16,
   "runs": 84,
   "silent_misses": 0
