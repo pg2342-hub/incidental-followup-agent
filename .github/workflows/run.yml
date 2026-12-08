@@ -1,0 +1,36 @@
+name: run the agent
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: sample (labeled set once), final (labeled set x3), full (every report the code filter passes)
+        default: sample
+permissions:
+  contents: write
+concurrency: run
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q tests
+      - run: python -m followup screen
+      - run: python -m followup extract ${{ inputs.mode }}
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      - run: |
+          if [ -f results/extractions.jsonl ]; then python -m followup route; fi
+          python -m followup score
+      - name: commit results
+        run: |
+          git config user.name "Pranav Gudise"
+          git config user.email "273664482+pg2342-hub@users.noreply.github.com"
+          git add results
+          git commit -m "Run the agent (${{ inputs.mode }})" || echo "nothing to commit"
+          git pull --rebase -q
+          git push
