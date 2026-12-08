@@ -43,6 +43,8 @@ def short_reason(r: str) -> str:
         "new or growing": "new or growing",
         "large finding called stable; confirm it is being followed": "large, called stable",
         "recommended follow-up, no risk flag": "recommended, no risk flag",
+        "a quote is not in the report": "quote not in report",
+        "urgent finding": "urgent finding",
     }.get(r, r)
 
 
@@ -171,8 +173,11 @@ def page(reps: dict) -> str:
     hold_reasons = Counter()
     for c in cases:
         if c["route"] == "hold":
-            for x in c["reasons"]:
-                hold_reasons[short_reason(x)] += 1
+            for x in {short_reason(x) for x in c["reasons"]}:
+                hold_reasons[x] += 1
+    gap_cases = [c for c in cases if GAP in c["reasons"]]
+    no_rec_word = sum(1 for c in gap_cases if "recommend" not in (reps[c["uid"]]["findings"] + " " + reps[c["uid"]]["impression"]).lower())
+    runs_all = [json.loads(x) for x in (R / "runs.jsonl").read_text().splitlines() if x.strip()]
     reason_rows = "".join(
         f"<tr><td>{html.escape(k)}</td><td class='n'>{v}</td></tr>" for k, v in hold_reasons.most_common()
     )
@@ -267,14 +272,14 @@ table.t{{width:100%;border-collapse:collapse;font-size:14px}}table.t td,table.t 
 <div class="content">
   <h2 id="why">Why start with follow-up</h2>
   <p class="point">Radiologists flag findings that need another look, and many of those patients never get it because nobody owns the next step. A navigator who reads every report by hand spends most of the day on normal ones. Here <b>{s['routes']['close']:,} of {s['reports']:,} reports close on their own</b>, the routine recommendations go straight to the ordering clinician, and the navigator's queue holds the {s['routes']['hold']} cases that need judgment.</p>
-  <p class="note">The extra thing the run surfaced: <b>{s['gap_no_recommendation']} reports describe a finding that needs follow-up but recommend nothing</b>, such as an 8 mm nodule or an age-indeterminate vertebral fracture listed without a next step. Those are the patients a follow-up program exists for, and a keyword search for "recommend" would miss every one.</p>
+  <p class="note">The extra thing the run surfaced: <b>{s['gap_no_recommendation']} reports describe a finding that needs follow-up but recommend nothing</b>, such as an age-indeterminate vertebral fracture or a round opacity of unclear cause listed without a next step. Those are the patients a follow-up program exists for, and in {no_rec_word} of them the word "recommend" appears nowhere in the report, so a keyword search would not find them.</p>
 
   <h2 id="flow">From {s['reports']:,} reports to the nurse's queue</h2>
   {funnel_svg(s)}
 
   <h2 id="rules">Who decides what</h2>
   <div class="rule">
-    <div><h3>The agent, on its own</h3><p>Every action is reversible and leaves a FHIR record.</p><ul>
+    <div><h3>The agent, on its own</h3><p>Every close is logged with its reason; every letter and hold leaves FHIR drafts.</p><ul>
       <li>Close a report with no finding that needs follow-up.</li>
       <li>Close a calcified or benign finding, or a small one the radiologist calls stable.</li>
       <li>When the radiologist recommends a next step and no risk flag is up, send the ordering clinician a letter and a task, with the order drafted (FHIR ServiceRequest, status draft) for them to sign.</li></ul></div>
@@ -283,26 +288,26 @@ table.t{{width:100%;border-collapse:collapse;font-size:14px}}table.t td,table.t 
       <li>A mass, a stated concern for malignancy, or anything new or growing.</li>
       <li>A finding a physician was already called about, to confirm the loop closed.</li>
       <li>A finding that needs follow-up with no recommendation in the report.</li>
-      <li>Any quote from Claude that is not word for word in the report.</li></ul></div>
+      <li>Possible free air under the diaphragm, or any answer from Claude whose quotes are not word for word in the report.</li></ul></div>
   </div>
   <h3 class="sub">Why cases were held</h3>
   <div class="scroll"><table class="t"><thead><tr><th>Reason (a case can have several)</th><th>Cases</th></tr></thead><tbody>{reason_rows}</tbody></table></div>
 
   <h2 id="check">Checked against hand labels</h2>
-  <p class="point">Before any model run, I labeled {est['cases']} reports close, letter or hold from the text alone (60 drawn at random, 24 more from reports that mention a nodule, mass or recommendation). The agent then ran each one three times. <b>{passed} of {est['runs']} runs matched my label</b>, {crit} closed a case that needed a person, and {holds_ok} of {holds_lab} runs on cases I labeled hold were held.</p>
+  <p class="point">Before any model run, I labeled {est['cases']} reports close, letter or hold from the text alone (60 drawn at random, 24 more from reports that mention a nodule, mass or recommendation). The agent then ran each one three times. <b>{passed} of {est['runs']} runs matched my label</b>, {crit} closed a case I labeled letter or hold, and {holds_ok} of {holds_lab} runs on cases I labeled hold were held. The rules were tuned on this same set (below), so the real test is a clinical owner labeling a fresh sample of their own reports.</p>
   <section class="verdict" aria-label="Hand-label check">
     <div class="vhead"><h2>{est['cases']} labeled reports, 3 runs each</h2><p>Critical: <b>a case that needed a person, closed</b></p></div>
     <div class="board-wrap"><div class="strip ev" role="group" aria-label="Every run">{squares}</div></div>
     <div class="legend"><span><i class="pass"></i>Matched my label</span><span><i class="fail"></i>Different route</span><span><i class="crit"></i>Needed a person, closed</span><span>Each square is one run. Select one to see the disagreements.</span></div>
   </section>
   <div class="scroll"><table class="t" id="cases"><thead><tr><th>Report</th><th>My label</th><th>Agent (runs that differed)</th><th>Note</th></tr></thead><tbody>{dis_rows}</tbody></table></div>
-  <p class="note">The prompt was clarified twice on this sample (improving findings count as stable; the routine "exclude an underlying mass" line after pneumonia is not a malignancy concern), and twice more after reading the full run (tortuous or ectatic aorta is not listed; a large finding called stable is held, not closed). The source's own MeSH coding is an independent check: of the {s['mesh_nodule_or_mass']} reports coded nodule or mass, {s['mesh_routes'].get('close', 0)} closed, nearly all calcified granulomas or nodules the radiologist calls stable.</p>
+  <p class="note">The prompt was clarified twice on this sample (improving findings count as stable; the routine "exclude an underlying mass" line after pneumonia is not a malignancy concern), twice after reading the full run (tortuous or ectatic aorta is not listed; a large finding called stable is held, not closed), and once after an independent review (the code check now sends fractures and possible free air to Claude, any finding called a mass is held, and an answer whose quotes are not in the report is held). The source's own MeSH coding is an independent check: of the {s['mesh_nodule_or_mass']} reports coded nodule or mass, {s['mesh_routes'].get('close', 0)} closed, nearly all calcified granulomas or nodules the radiologist calls stable.</p>
 </div>
 
 <aside class="side" aria-label="About this build">
   <nav aria-label="On this page"><a href="#result-h">Cases</a><a href="#why">Why start with follow-up</a><a href="#flow">From reports to queue</a><a href="#rules">Who decides what</a><a href="#check">Checked against hand labels</a></nav>
   <div><h3>Data</h3><p>3,851 real, de-identified chest X-ray reports from Indiana University, distributed by the National Library of Medicine (Open-i); "XXXX" marks words removed by de-identification. Patients, clinicians and the health system in the drafts are placeholders. The hand labels are mine. Nothing here is medical advice.</p></div>
-  <div><h3>Run it yourself</h3><p>Python 3.12, an Anthropic key. The full run used Claude Opus 5.5 on the Batches API and cost ${full_cost:.2f}; ${cost:.2f} across every run.</p><pre>pip install -r requirements.txt
+  <div><h3>Run it yourself</h3><p>Python 3.12, an Anthropic key. Claude Opus 5.5 on the Batches API: about ${full_cost:.2f} for a full pass over the reports the code check sends it; ${cost:.2f} logged across all {len(runs_all)} runs.</p><pre>pip install -r requirements.txt
 python -m followup screen
 python -m followup extract full
 python -m followup route</pre></div>
