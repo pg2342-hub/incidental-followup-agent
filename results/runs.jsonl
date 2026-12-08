@@ -1,3 +1,4 @@
 {"tag": "labeled-sample", "batch": "msgbatch_01FZWaHV9w6ATWEyujJzrdY5", "n": 84, "ok": 84, "model": "claude-opus-5-5", "usage": {"input": 13079, "cache_read": 158115, "cache_write": 1905, "output": 9910}, "cost_usd": 0.15}
 {"tag": "labeled-sample", "batch": "msgbatch_01UbiDaQW9MmWnqimDiWRqNG", "n": 84, "ok": 84, "model": "claude-opus-5-5", "usage": {"input": 13079, "cache_read": 163012, "cache_write": 1964, "output": 9882}, "cost_usd": 0.15}
 {"tag": "full", "batch": "msgbatch_018QjMBZ2cL3ojUvrsDPiJXm", "n": 1897, "ok": 1897, "model": "claude-opus-5-5", "usage": {"input": 269925, "cache_read": 3725708, "cache_write": 0, "output": 181298}, "cost_usd": 2.73}
+{"tag": "full", "batch": "msgbatch_01FV8nqMw4crCY6R5bVit6fP", "n": 1897, "ok": 1897, "model": "claude-opus-5-5", "usage": {"input": 269925, "cache_read": 3829920, "cache_write": 2020, "output": 173076}, "cost_usd": 2.66}

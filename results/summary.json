@@ -1,15 +1,15 @@
 {
- "api_cost_usd": 3.03,
+ "api_cost_usd": 5.69,
  "corpus": {
   "closed_by_code": 1954,
-  "gap_no_recommendation": 149,
+  "gap_no_recommendation": 121,
   "hold_reasons": {
-   "10 mm, above the 8 mm line": 8,
-   "11 mm, above the 8 mm line": 1,
-   "12 mm, above the 8 mm line": 5,
+   "10 mm, above the 8 mm line": 9,
+   "11 mm, above the 8 mm line": 2,
+   "12 mm, above the 8 mm line": 6,
    "13 mm, above the 8 mm line": 3,
    "14 mm, above the 8 mm line": 3,
-   "15 mm, above the 8 mm line": 3,
+   "15 mm, above the 8 mm line": 4,
    "16 mm, above the 8 mm line": 2,
    "17 mm, above the 8 mm line": 3,
    "18 mm, above the 8 mm line": 2,
@@ -19,10 +19,11 @@
    "22 mm, above the 8 mm line": 1,
    "25 mm, above the 8 mm line": 3,
    "26 mm, above the 8 mm line": 1,
-   "30 mm, above the 8 mm line": 3,
+   "30 mm, above the 8 mm line": 4,
    "32 mm, above the 8 mm line": 1,
    "35 mm, above the 8 mm line": 1,
    "38 mm, above the 8 mm line": 2,
+   "43 mm, above the 8 mm line": 1,
    "46 mm, above the 8 mm line": 1,
    "48 mm, above the 8 mm line": 1,
    "50 mm, above the 8 mm line": 1,
@@ -31,36 +32,54 @@
    "68 mm, above the 8 mm line": 1,
    "70 mm, above the 8 mm line": 1,
    "9 mm, above the 8 mm line": 3,
-   "aortic finding": 41,
-   "finding needs follow-up but the report recommends none": 149,
-   "mass": 16,
+   "aortic finding": 6,
+   "finding needs follow-up but the report recommends none": 121,
+   "large finding called stable; confirm it is being followed": 12,
+   "mass": 23,
    "new or growing": 39,
    "physician already notified of this finding": 27,
-   "radiologist raises malignancy": 46
+   "radiologist raises malignancy": 47
   },
   "mesh_nodule_or_mass": 119,
   "mesh_routes": {
-   "close": 45,
-   "hold": 67,
+   "close": 43,
+   "hold": 69,
    "routine": 7
   },
   "reports": 3851,
   "routes": {
-   "close": 3523,
-   "hold": 242,
-   "routine": 86
+   "close": 3551,
+   "hold": 212,
+   "routine": 88
   }
  },
  "sample": {
-  "agree": 83,
+  "agree": 81,
   "cases": 84,
   "confusion": {
-   "close->close": 57,
+   "close->close": 55,
+   "close->hold": 2,
    "hold->hold": 16,
    "routine->hold": 1,
    "routine->routine": 10
   },
   "disagreements": [
+   {
+    "got": [
+     "hold"
+    ],
+    "label": "close",
+    "note": "stable nodule probably granuloma; stable adenopathy; no recommendation",
+    "uid": "2180"
+   },
+   {
+    "got": [
+     "hold"
+    ],
+    "label": "close",
+    "note": "stable known aspergilloma",
+    "uid": "382"
+   },
    {
     "got": [
      "hold"
