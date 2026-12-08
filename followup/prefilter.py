@@ -10,7 +10,8 @@ TERMS = re.compile(
     r"\bct\b|computed tomograph|cross[- ]sectional|aneurysm|ectasi|dilat|tortuous aort|"
     r"adenopathy|lymph|hil(ar|um)|mediastinal widening|widen|"
     r"suspicious|neoplas|tumou?r|malignan|carcinoma|cancer|metasta|cavit|spicul|"
-    r"granulom|lytic|sclerotic|blastic|expansile|cyst|correlat|comparison|prior (study|exam|film)",
+    r"granulom|lytic|sclerotic|blastic|expansile|cyst|correlat|comparison|prior (study|exam|film)|"
+    r"fractur|deformit|wedg|compression|lucen|free air|free intraperitoneal|pneumoperitoneum|subphrenic|subdiaphragmatic",
     re.I,
 )
 

@@ -12,10 +12,10 @@ SYSTEM = """You read one chest radiograph report and pull out the facts a follow
 
 The reports are de-identified: some words were replaced with XXXX. Never guess what XXXX hides. If a size's unit is hidden (for example "10 XXXX nodule"), give size_mm only when the number plus context makes the unit clear (a nodule "10 XXXX" is 10 mm; "1.4 cm" is 14 mm); otherwise null.
 
-findings: list each finding that could need follow-up imaging or tracking. That means pulmonary nodules, masses, round or indeterminate opacities, mediastinal or hilar prominence or adenopathy, aortic aneurysm (only when the report says aneurysm, gives a diameter, or raises a concern such as dissection; do not list tortuosity, ectasia, unfolding or atherosclerotic calcification), and bone lesions or fractures of unknown cause. Also list any other finding the radiologist attaches a follow-up recommendation to. Do NOT list routine acute findings (pneumonia, infiltrate, atelectasis, effusion, edema, cardiomegaly, lines and tubes) unless the radiologist recommends follow-up for them. Do not list things the report says are absent ("no nodules").
+findings: list each finding that could need follow-up imaging or tracking. That means pulmonary nodules, masses, round or indeterminate opacities, mediastinal or hilar prominence or adenopathy, aortic aneurysm (only when the report says aneurysm, gives a diameter, or raises a concern such as dissection; do not list tortuosity, ectasia, unfolding or atherosclerotic calcification), bone lesions or fractures of unknown cause, and possible free air under the diaphragm. Also list any other finding the radiologist attaches a follow-up recommendation to. Do NOT list routine acute findings (pneumonia, infiltrate, atelectasis, effusion, edema, cardiomegaly, lines and tubes) unless the radiologist recommends follow-up for them. Do not list things the report says are absent ("no nodules").
 For each finding:
 - quote: the shortest exact span from the report that names it, copied character for character.
-- kind: nodule | mass | indeterminate_opacity | mediastinal_or_hilar | aortic | bone | other.
+- kind: nodule | mass | indeterminate_opacity | mediastinal_or_hilar | aortic | bone | urgent | other. Use urgent for findings that need same-day attention and are easy to lose in a routine queue: possible free air under the diaphragm (pneumoperitoneum), or a new large pneumothorax. Use mass whenever the radiologist uses the word mass for it, including "mass not excluded".
 - size_mm: number or null.
 - benign: true only when the report says definitively that it is calcified, a granuloma, or another benign cause. Hedged words ("may be", "possibly", "presumably", "favored") are false, except that "presumably granuloma" with stated stability still counts as stable below.
 - stable_or_known: true when the report calls it stable, unchanged, chronic, known, previously characterized, decreased, improving, resolving, or no longer seen.
@@ -46,6 +46,7 @@ FINDING = {
                 "mediastinal_or_hilar",
                 "aortic",
                 "bone",
+                "urgent",
                 "other",
             ],
         },

@@ -32,7 +32,7 @@ def quote_ok(quote: str, report: str) -> bool:
 
 
 def large(f: dict) -> bool:
-    return f["kind"] == "mass" or (f["size_mm"] is not None and f["size_mm"] > SIZE_LIMIT_MM)
+    return f["kind"] == "mass" or bool(re.search(r"\bmass", f["quote"], re.I)) or (f["size_mm"] is not None and f["size_mm"] > SIZE_LIMIT_MM)
 
 
 def open_findings(ex: dict) -> list:
@@ -51,7 +51,15 @@ def open_findings(ex: dict) -> list:
 
 def route(ex: dict, report: str) -> dict:
     rec = ex.get("recommendation", {})
-    has_rec = bool(rec.get("present")) and quote_ok(rec.get("quote", ""), report)
+    bad = [f for f in ex.get("findings", []) if not quote_ok(f["quote"], report)]
+    if rec.get("present") and not quote_ok(rec.get("quote", ""), report):
+        bad.append(rec)
+    if bad:
+        # Claude's answer does not match the report word for word: a person reads it.
+        return {"route": "hold", "reasons": ["a quote is not in the report"], "has_rec": False}
+    has_rec = bool(rec.get("present"))
+    if any(f["kind"] == "urgent" for f in ex.get("findings", [])):
+        return {"route": "hold", "reasons": ["urgent finding"], "has_rec": has_rec}
     live = open_findings(ex)
     # When the radiologist recommends follow-up, every non-benign finding is checked
     # for risk flags, even one described as stable (a persistent 1.8 cm nodule with a
@@ -63,9 +71,7 @@ def route(ex: dict, report: str) -> dict:
     if not live and not has_rec:
         return {"route": "close", "reasons": ["no finding needs follow-up"], "has_rec": False}
     for f in flagged:
-        if not quote_ok(f["quote"], report):
-            reasons.append("a finding quote is not in the report")
-        if f["kind"] == "mass":
+        if f["kind"] == "mass" or re.search(r"\bmass", f["quote"], re.I):
             reasons.append("mass")
         if f["stable_or_known"] and not f["growing"] and large(f):
             reasons.append("large finding called stable; confirm it is being followed")

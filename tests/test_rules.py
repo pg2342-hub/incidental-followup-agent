@@ -56,8 +56,22 @@ def test_invented_quote_is_held():
 
 def test_recommendation_quote_must_be_in_report():
     e = ex(rec={"quote": "Recommend PET."})
-    # the recommendation does not count, so the open nodule is a gap
+    assert rules.route(e, REPORT)["reasons"] == ["a quote is not in the report"]
+
+
+def test_bad_quote_on_benign_finding_is_held():
+    e = ex(finding={"benign": True, "quote": "calcified granuloma"}, rec={"present": False, "quote": "", "action": "none"})
     assert rules.route(e, REPORT)["route"] == "hold"
+
+
+def test_urgent_finding_is_held():
+    e = ex(finding={"kind": "urgent", "quote": "7 mm nodule"})
+    assert rules.route(e, REPORT)["reasons"] == ["urgent finding"]
+
+
+def test_prefilter_catches_fractures_and_free_air():
+    assert prefilter.needs_model({"findings": "Age-indeterminate wedge compression of T8.", "impression": ""})
+    assert prefilter.needs_model({"findings": "", "impression": "Lucency under the right hemidiaphragm may represent free air."})
 
 
 def test_critical_notification_is_held():
