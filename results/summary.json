@@ -1,5 +1,5 @@
 {
- "api_cost_usd": 5.69,
+ "api_cost_usd": 6.11,
  "corpus": {
   "closed_by_code": 1954,
   "gap_no_recommendation": 121,
@@ -52,6 +52,53 @@
    "hold": 212,
    "routine": 88
   }
+ },
+ "final": {
+  "agree": 243,
+  "cases": 84,
+  "confusion": {
+   "close->close": 165,
+   "close->hold": 6,
+   "hold->hold": 48,
+   "routine->hold": 3,
+   "routine->routine": 30
+  },
+  "disagreements": [
+   {
+    "got": [
+     "hold",
+     "hold",
+     "hold"
+    ],
+    "label": "close",
+    "note": "stable nodule probably granuloma; stable adenopathy; no recommendation",
+    "uid": "2180"
+   },
+   {
+    "got": [
+     "hold",
+     "hold",
+     "hold"
+    ],
+    "label": "close",
+    "note": "stable known aspergilloma",
+    "uid": "382"
+   },
+   {
+    "got": [
+     "hold",
+     "hold",
+     "hold"
+    ],
+    "label": "routine",
+    "note": "5 mm nodule; CT recommended",
+    "uid": "1752"
+   }
+  ],
+  "hold_caught": 48,
+  "hold_runs": 48,
+  "runs": 252,
+  "silent_misses": 0
  },
  "sample": {
   "agree": 81,
