@@ -1,6 +1,56 @@
 {
- "api_cost_usd": 0.3,
- "corpus": {},
+ "api_cost_usd": 3.03,
+ "corpus": {
+  "closed_by_code": 1954,
+  "gap_no_recommendation": 149,
+  "hold_reasons": {
+   "10 mm, above the 8 mm line": 8,
+   "11 mm, above the 8 mm line": 1,
+   "12 mm, above the 8 mm line": 5,
+   "13 mm, above the 8 mm line": 3,
+   "14 mm, above the 8 mm line": 3,
+   "15 mm, above the 8 mm line": 3,
+   "16 mm, above the 8 mm line": 2,
+   "17 mm, above the 8 mm line": 3,
+   "18 mm, above the 8 mm line": 2,
+   "19 mm, above the 8 mm line": 2,
+   "20 mm, above the 8 mm line": 4,
+   "21 mm, above the 8 mm line": 2,
+   "22 mm, above the 8 mm line": 1,
+   "25 mm, above the 8 mm line": 3,
+   "26 mm, above the 8 mm line": 1,
+   "30 mm, above the 8 mm line": 3,
+   "32 mm, above the 8 mm line": 1,
+   "35 mm, above the 8 mm line": 1,
+   "38 mm, above the 8 mm line": 2,
+   "46 mm, above the 8 mm line": 1,
+   "48 mm, above the 8 mm line": 1,
+   "50 mm, above the 8 mm line": 1,
+   "60 mm, above the 8 mm line": 2,
+   "61 mm, above the 8 mm line": 1,
+   "68 mm, above the 8 mm line": 1,
+   "70 mm, above the 8 mm line": 1,
+   "9 mm, above the 8 mm line": 3,
+   "aortic finding": 41,
+   "finding needs follow-up but the report recommends none": 149,
+   "mass": 16,
+   "new or growing": 39,
+   "physician already notified of this finding": 27,
+   "radiologist raises malignancy": 46
+  },
+  "mesh_nodule_or_mass": 119,
+  "mesh_routes": {
+   "close": 45,
+   "hold": 67,
+   "routine": 7
+  },
+  "reports": 3851,
+  "routes": {
+   "close": 3523,
+   "hold": 242,
+   "routine": 86
+  }
+ },
  "sample": {
   "agree": 83,
   "cases": 84,
