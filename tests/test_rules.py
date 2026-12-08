@@ -81,3 +81,13 @@ def test_routine_order_is_a_draft_proposal():
     b = fhir.bundle("1", ex(), rules.route(ex(), REPORT))
     sr = [e["resource"] for e in b["entry"] if e["resource"]["resourceType"] == "ServiceRequest"][0]
     assert sr["status"] == "draft" and sr["intent"] == "proposal"
+
+
+def test_growing_overrides_stable_when_recommended():
+    e = ex(finding={"stable_or_known": True, "growing": True, "kind": "mediastinal_or_hilar", "size_mm": None})
+    assert rules.route(e, REPORT)["route"] == "hold"
+
+
+def test_stable_large_nodule_with_recommendation_is_held():
+    e = ex(finding={"stable_or_known": True, "size_mm": 18})
+    assert rules.route(e, REPORT)["route"] == "hold"

@@ -18,9 +18,9 @@ For each finding:
 - kind: nodule | mass | indeterminate_opacity | mediastinal_or_hilar | aortic | bone | other.
 - size_mm: number or null.
 - benign: true only when the report says definitively that it is calcified, a granuloma, or another benign cause. Hedged words ("may be", "possibly", "presumably", "favored") are false, except that "presumably granuloma" with stated stability still counts as stable below.
-- stable_or_known: true when the report calls it stable, unchanged, chronic, known, previously characterized, or no longer seen.
+- stable_or_known: true when the report calls it stable, unchanged, chronic, known, previously characterized, decreased, improving, resolving, or no longer seen.
 - growing: true when the report says it is new compared with a prior, increased, enlarging, or worsening.
-- malignancy_concern: true when the radiologist raises cancer, malignancy, metastasis or neoplasm as a possibility for it (not when the report rules it out).
+- malignancy_concern: true when the radiologist raises cancer, malignancy, metastasis or neoplasm as a possibility for it (not when the report rules it out). The routine phrase in a post-pneumonia follow-up ("to ensure resolution and exclude an underlying mass") is not a concern by itself.
 
 recommendation: the radiologist's recommendation for a further test or follow-up exam.
 - present: true for any recommended or suggested further imaging, repeat or follow-up exam, or comparison with prior studies, including conditional ones ("consider", "may be helpful", "if clinically indicated", "if high risk"). False for "clinical correlation" alone, and false for generic disclaimers that are not about a finding in this report (for example "fractures may not be demonstrated, consider additional imaging as clinically warranted").

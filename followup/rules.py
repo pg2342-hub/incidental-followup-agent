@@ -35,7 +35,9 @@ def open_findings(ex: dict) -> list:
     return [
         f
         for f in ex.get("findings", [])
-        if f["kind"] in TRACKED and not f["benign"] and not f["stable_or_known"]
+        if f["kind"] in TRACKED
+        and not f["benign"]
+        and (not f["stable_or_known"] or f["growing"])
     ]
 
 
@@ -43,11 +45,12 @@ def route(ex: dict, report: str) -> dict:
     rec = ex.get("recommendation", {})
     has_rec = bool(rec.get("present")) and quote_ok(rec.get("quote", ""), report)
     live = open_findings(ex)
-    # A finding the radiologist recommends follow-up for is live even if it is
-    # described as stable (for example a persistent nodule with a CT suggestion).
-    flagged = live or [
-        f for f in ex.get("findings", []) if has_rec and not f["benign"]
-    ]
+    # When the radiologist recommends follow-up, every non-benign finding is checked
+    # for risk flags, even one described as stable (a persistent 1.8 cm nodule with a
+    # CT suggestion is still above the size line).
+    flagged = (
+        [f for f in ex.get("findings", []) if not f["benign"]] if has_rec else live
+    )
     reasons = []
     if not live and not has_rec:
         return {"route": "close", "reasons": ["no finding needs follow-up"], "has_rec": False}
